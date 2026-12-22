@@ -10,23 +10,35 @@
 #     [2] 実行結果が期待出力（予習教材.md）と一致する
 #   step1:
 #     [1] step1/problem がコンパイルできる（演習1, 2）
-#     [2] 実行結果が期待出力（４演習.pdf p.16 演習2,3）と一致する
+#     [2] 実行結果が期待出力（４演習.pdf p.24 演習2,3）と一致する
 #     [3] コピーコンストラクタが private になっている（演習3）
 #   step2:
 #     [1] step2/problem がコンパイルできる（演習4〜8）
-#     [2] 実行結果の要点が期待出力（４演習.pdf p.25）と一致する
+#     [2] 実行結果の要点が期待出力（４演習.pdf p.33）と一致する
 #         ※演習7で data の型を変更すると written size は変わるため，
 #           型に依存しない行のみ確認する
 #     [3] binary_file が名前空間の中に定義されている（演習5）
+#   step2a（演習4〜6） / step2b（演習7，8）:
+#     内容は tools/check_step2_parts.sh を参照
 #   step3:（モダンC++オプション演習）
 #     [1] step3-modern/problem がコンパイルできる（演習M-1, M-2）
 #     [2] 実行結果が期待出力と一致する
 #     [3] コピーが = delete で禁止されている（演習M-1）
+#   watch-node / watch-node-answer:（Zoom講義の演習）
+#     内容は tools/check_watch_node.sh を参照
 
 set -u
 
-STEP="${1:?usage: check.sh prep|step1|step2|step3}"
+STEP="${1:?usage: check.sh prep|step1|step2|step2a|step2b|step3|watch-node|watch-node-answer}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
+# --- watch-node（CMakeでビルドする演習）は別スクリプト ---------------------
+case "$STEP" in
+  watch-node)        exec bash "$ROOT/tools/check_watch_node.sh" start ;;
+  watch-node-answer) exec bash "$ROOT/tools/check_watch_node.sh" answer ;;
+  step2a) exec bash "$ROOT/tools/check_step2_parts.sh" a ;;
+  step2b) exec bash "$ROOT/tools/check_step2_parts.sh" b ;;
+esac
 
 PASS=0
 FAIL=0
@@ -47,7 +59,7 @@ if [ "$STEP" = "prep" ]; then
     ( cd "$BUILD" && ./byte_store > output.txt 2>&1 )
     if [ $? -ne 0 ]; then
       ng "実行時エラー"
-    elif diff -u "$TOOLS/expected_prep.txt" "$BUILD/output.txt" > "$BUILD/output.diff"; then
+    elif diff -u --strip-trailing-cr "$TOOLS/expected_prep.txt" "$BUILD/output.txt" > "$BUILD/output.diff"; then
       ok "出力が期待値と一致（予習教材.md の期待出力）"
     else
       ng "出力が期待値と異なる"
@@ -89,11 +101,13 @@ fi
 if [ "$BUILD_OK" = "1" ]; then
   ( cd "$BUILD" && ./app > output.txt 2>&1 )
   RET=$?
+  # Windowsでは改行がCRLFになるため，比較の前にLFにそろえる
+  tr -d '\r' < "$BUILD/output.txt" > "$BUILD/output.lf" && mv "$BUILD/output.lf" "$BUILD/output.txt"
   if [ $RET -ne 0 ]; then
     ng "実行時エラー（終了コード $RET）"
   elif [ "$STEP" = "step1" ]; then
-    if diff -u "$TOOLS/expected_step1.txt" "$BUILD/output.txt" > "$BUILD/output.diff"; then
-      ok "出力が期待値と一致（４演習.pdf p.16）"
+    if diff -u --strip-trailing-cr "$TOOLS/expected_step1.txt" "$BUILD/output.txt" > "$BUILD/output.diff"; then
+      ok "出力が期待値と一致（４演習.pdf p.24）"
     else
       ng "出力が期待値と異なる"
       sed 's/^/    | /' "$BUILD/output.diff"

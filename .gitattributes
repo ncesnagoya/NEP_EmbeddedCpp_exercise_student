@@ -1,0 +1,4 @@
+# Windowsでも，bashとmakeが読むファイルの改行をLFに保つ
+*.sh text eol=lf
+Makefile text eol=lf
+*.txt text eol=lf

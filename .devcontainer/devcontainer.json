@@ -4,12 +4,14 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "ms-vscode.cpptools"
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools"
       ],
       "settings": {
-        "files.encoding": "utf8"
+        "files.encoding": "utf8",
+        "cmake.sourceDirectory": "${workspaceFolder}/watch-node"
       }
     }
   },
-  "postCreateCommand": "g++ --version"
+  "postCreateCommand": "g++ --version && cmake --version"
 }

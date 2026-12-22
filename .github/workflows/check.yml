@@ -37,3 +37,25 @@ jobs:
       - uses: actions/checkout@v4
       - name: 自動チェック
         run: make check-step3 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+
+  watch-node:
+    name: watch-node（${{ matrix.cxx }}）
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: 自動チェック
+        # shell: bash を指定すると pipefail が有効になり，tee を通してもNGが失敗として伝わる
+        shell: bash
+        env:
+          CXX: ${{ matrix.cxx }}
+        # 模範解答があるリポジトリ（講師用マスター）では，模範解答と初期コードの両方を確認する
+        run: |
+          if [ -d watch-node/steps/step1/answer ]; then
+            make check-watch-node-answer 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            make check-watch-node 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          fi

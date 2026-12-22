@@ -21,7 +21,7 @@ step2 は内容が多いため、2つの区切りで進めると理解しやす�
 | 継承と仮想関数（P60～73）| 演習4-1～4-3 クラスの継承，仮想関数の定義 | 出力の変化なし |
 | 名前の衝突を防ぐ「名前空間」（P75～91）| 演習5-1～5-2 名前空間1，演習6 名前空間2 | 出力の変化なし |
 
-→ ここまでで `make run-step2` が step1 と同じ出力（`same`）になれば step2a 完了です。
+→ ここまでで `make check-step2a` がすべてOKになれば step2a 完了です（出力は step1 と同じです）。
 
 **step2b（多重定義・テンプレート）**
 
@@ -29,6 +29,8 @@ step2 は内容が多いため、2つの区切りで進めると理解しやす�
 | ------ | ------ | ----- |
 | 多重定義とテンプレート（P55～59, 92-103）| 演習7 多重定義 | 通常は変化なし <br> <img width="181" alt="スクリーンショット 2023-09-05 12 58 25" src="https://github.com/enPiT-Emb/QProX-EmbeddedCpp-exercise/assets/17119194/f17129e9-3f14-4e82-9912-33b328761033"> <br> dataの型を修正すると変化あり。例えば，long longだと以下のようになる。<br> <img width="181" alt="スクリーンショット 2023-09-05 12 37 05" src="https://github.com/enPiT-Emb/QProX-EmbeddedCpp-exercise/assets/17119194/f90cf68a-4911-422d-9a71-88e033ee0561">  |
 | - | 演習8 テンプレート化 | 演習7と同じ |
+
+→ `make check-step2b` がすべてOKになれば step2b 完了です。詰まったときは `step1/解説.md`，`step2/解説.md` のヒントを参照してください。
 
 - 3)_組込みでのC++.pptxと4)_C++11と14の話題.pptxは演習問題なし
 
@@ -39,9 +41,10 @@ step2 は内容が多いため、2つの区切りで進めると理解しやす�
 | フォルダ | 内容 | 位置づけ |
 | ------ | ------ | ------ |
 | `prep/` | 予習教材＋C言語ミニ演習（`予習教材.md`） | **講座前に各自で実施** |
-| `step1/` | コンストラクタ・デストラクタ／メンバー／アクセス制御 | 当日（必修） |
-| `step2/` | 継承・仮想関数／名前空間／多重定義・テンプレート | 当日＋自習 |
+| `step1/` | コンストラクタ・デストラクタ／メンバー／アクセス制御（`解説.md`） | e-Learning（**必修・講義の前まで**） |
+| `step2/` | 継承・仮想関数／名前空間／多重定義・テンプレート（`解説.md`） | e-Learning（任意） |
 | `step3-modern/` | `= delete`・スマートポインタ（RAII）（`補足教材.md`） | **発展・オプション（自習推奨）** |
+| `watch-node/` | 見守りセンサーノードの演習：enum class／RAII／`std::optional`／constexpr（`課題.md`） | **Zoom講義で使用** |
 
 # 予習（講座前に実施してください）
 
@@ -54,6 +57,9 @@ make check-prep   # 予習ミニ演習の自動チェック（出力が期待値
 ```
 
 # 演習環境
+
+Zoom講義では **VS Code＋GCC／Clang** を使います。講義の前に `環境構築手順.md` の動作確認まで済ませてください。
+インストールできない場合は GitHub Codespaces を使います。
 
 演習環境の詳細（wandbox / GitHub Codespaces / ローカル環境）と期待出力は「４演習.pdf」の「演習環境」および「プログラムの出力例（ステップ１・ステップ２）」のページを参照してください。
 本リポジトリは **GitHub Codespaces** に対応しています（環境構築不要・ブラウザのみで演習可能）。
@@ -72,12 +78,17 @@ make run-step1    # step1 をビルドして実行
 make check-step1  # step1 の自動チェック（演習1〜3の完了確認）
 make run-step2    # step2 をビルドして実行
 make check-step2  # step2 の自動チェック（演習4〜8の完了確認）
+make check-step2a # 演習4〜6だけを演習ごとに確認
+make check-step2b # 演習7，8だけを演習ごとに確認
 make run-step3    # step3-modern（オプション）をビルドして実行
 make check-step3  # step3 の自動チェック（演習M-1, M-2）
 make check        # prep〜step3 をまとめてチェック
+make run-watch-node T=step1_start  # watch-node（Zoom講義の演習）をビルドして実行
+make check-watch-node              # watch-node の自動チェック
 ```
 
 - 演習は `step1/problem/`，`step2/problem/`，`step3-modern/problem/` の中のファイルを編集して進めてください
+- Zoom講義の演習は `watch-node/課題.md` を読み，`watch-node/steps/stepN/start/` の中のファイルを編集してください（CMake 3.16以上が必要です。Codespacesにはインストール済みです）
 
 ### 自分のコードを公開したくない場合
 
@@ -95,7 +106,7 @@ make zip          # submission.zip を作成（各ステップの problem ソー
 
 1. 演習が一区切りついたら，`make check` で自分の解答を確認する
 2. `make zip` を実行すると，リポジトリ直下に `submission.zip` ができる
-   （`prep/problem`，`step1/problem`，`step2/problem`，`step3-modern/problem` の `.c/.cpp/.h` を同梱。ビルド生成物・解答は含みません）
+   （`prep/problem`，`step1/problem`，`step2/problem`，`step3-modern/problem` の `.c/.cpp/.h` と，`watch-node/steps/*/start` の `.cpp/.hpp` を同梱。ビルド生成物・解答は含みません）
 3. ファイル名に **氏名** を付けて（例：`YamadaTaro.zip`）、指定の **Google Drive 提出先フォルダ** にアップロードする
 
 > 提出先フォルダ： `<Google Drive の提出先URL>`（講師が案内）
@@ -103,6 +114,7 @@ make zip          # submission.zip を作成（各ステップの problem ソー
 ## 自動チェック（自分で確認するためのもの）
 
 - `make check-prep` 〜 `make check-step3` で，コンパイル・実行結果・アクセス制御（演習3）・名前空間（演習5）・`= delete`（演習M-1）を自分で確認できます
+- `make check-watch-node` は，watch-node の各段階の実行結果を確認します（`make check` には含まれません）
 - GitHub にプッシュした場合は GitHub Actions 上でも同じチェックが走り，コミット横に ✓ / ✗ が表示されます（任意。提出は上記 Google Drive で行います）
 - 初期状態ではチェックは失敗（コンパイルエラー）します。演習を進めると順に OK が増えていきます
 - 演習7で `data` の型を変更した場合，`written size` は型に応じて変わります（チェックは型に依存しない項目のみ確認します）
