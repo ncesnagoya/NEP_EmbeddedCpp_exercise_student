@@ -5,6 +5,13 @@ on:
   pull_request:
   workflow_dispatch:
 
+# shell: bash を指定すると pipefail が有効になり，tee を通してもNGが失敗として伝わる
+defaults:
+  run:
+    shell: bash
+
+# prep〜step3 は，模範解答があるリポジトリ（講師用マスター）では answer/ を，
+# 受講者のリポジトリでは problem/ を確認する
 jobs:
   prep:
     name: prep（前提知識ミニ演習）
@@ -12,7 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: 自動チェック
-        run: make check-prep 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          if [ -d prep/answer ]; then export CHECK_DIR=answer; fi
+          make check-prep 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
 
   step1:
     name: step1（演習1〜3）
@@ -20,7 +29,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: 自動チェック
-        run: make check-step1 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          if [ -d step1/answer ]; then export CHECK_DIR=answer; fi
+          make check-step1 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
 
   step2:
     name: step2（演習4〜8）
@@ -28,7 +39,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: 自動チェック
-        run: make check-step2 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          if [ -d step2/answer ]; then export CHECK_DIR=answer; fi
+          make check-step2 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
 
   step3:
     name: step3（モダンC++・オプション）
@@ -36,7 +49,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: 自動チェック
-        run: make check-step3 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          if [ -d step3-modern/answer ]; then export CHECK_DIR=answer; fi
+          make check-step3 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
 
   watch-node:
     name: watch-node（${{ matrix.cxx }}）
@@ -48,8 +63,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: 自動チェック
-        # shell: bash を指定すると pipefail が有効になり，tee を通してもNGが失敗として伝わる
-        shell: bash
         env:
           CXX: ${{ matrix.cxx }}
         # 模範解答があるリポジトリ（講師用マスター）では，模範解答と初期コードの両方を確認する

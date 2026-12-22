@@ -26,6 +26,10 @@
 #     [3] コピーが = delete で禁止されている（演習M-1）
 #   watch-node / watch-node-answer:（Zoom講義の演習）
 #     内容は tools/check_watch_node.sh を参照
+#
+# prep，step1，step2，step3 は，環境変数 CHECK_DIR で確認するフォルダを選べる
+#   CHECK_DIR=problem ... 受講者が編集するフォルダ（省略時）
+#   CHECK_DIR=answer  ... 模範解答（講師用マスターのCIで使う）
 
 set -u
 
@@ -40,6 +44,8 @@ case "$STEP" in
   step2b) exec bash "$ROOT/tools/check_step2_parts.sh" b ;;
 esac
 
+CHECK_DIR="${CHECK_DIR:-problem}"
+
 PASS=0
 FAIL=0
 ok()  { echo "  [OK] $1"; PASS=$((PASS+1)); }
@@ -47,13 +53,13 @@ ng()  { echo "  [NG] $1"; FAIL=$((FAIL+1)); }
 
 # --- prep（C言語のミニ演習）は専用処理 -----------------------------------
 if [ "$STEP" = "prep" ]; then
-  SRC="$ROOT/prep/problem"
+  SRC="$ROOT/prep/$CHECK_DIR"
   BUILD="$ROOT/build/check-prep"
   TOOLS="$ROOT/tools"
   CC="${CC:-cc}"
   CFLAGS="${CFLAGS:--Wall -Wextra}"
   mkdir -p "$BUILD"
-  echo "=== prep チェック開始 ==="
+  echo "=== prep チェック開始（prep/${CHECK_DIR}） ==="
   if $CC $CFLAGS -o "$BUILD/byte_store" "$SRC"/*.c 2> "$BUILD/build.log"; then
     ok "コンパイル成功"
     ( cd "$BUILD" && ./byte_store > output.txt 2>&1 )
@@ -75,9 +81,9 @@ if [ "$STEP" = "prep" ]; then
 fi
 
 if [ "$STEP" = "step3" ]; then
-  SRC="$ROOT/step3-modern/problem"
+  SRC="$ROOT/step3-modern/$CHECK_DIR"
 else
-  SRC="$ROOT/$STEP/problem"
+  SRC="$ROOT/$STEP/$CHECK_DIR"
 fi
 BUILD="$ROOT/build/check-$STEP"
 TOOLS="$ROOT/tools"
@@ -85,7 +91,7 @@ CXX="${CXX:-g++}"
 CXXFLAGS="${CXXFLAGS:--std=c++11 -Wall -Wextra}"
 
 mkdir -p "$BUILD"
-echo "=== ${STEP} チェック開始 ==="
+echo "=== ${STEP} チェック開始（${SRC#"$ROOT"/}） ==="
 
 # --- [1] ビルド ---------------------------------------------------------
 if $CXX $CXXFLAGS -o "$BUILD/app" "$SRC"/*.cpp 2> "$BUILD/build.log"; then
