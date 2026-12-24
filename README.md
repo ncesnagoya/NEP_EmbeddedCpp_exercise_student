@@ -5,8 +5,8 @@
 | 講義資料 | 演習 | 結果 |
 | ------ | ------ | ----- |
 | - | 初期状態 | コンパイルエラー | 
-| コンストラクタとデストラクタ（P21～33）| 演習1-1,2,3 | <img width="158" alt="演習１完了" src="https://github.com/enPiT-Emb/QProX-EmbeddedCpp-exercise/assets/17119194/0744574d-a799-469b-94f8-85ad12511f67"> | 
-| メンバー変数とメンバー関数（P34～50）| 演習2-1,2,3 | <img width="173" alt="演習２完了" src="https://github.com/enPiT-Emb/QProX-EmbeddedCpp-exercise/assets/17119194/4d4d4237-1323-4ad2-abbe-1ff6c49a61b7"> |
+| コンストラクタとデストラクタ（P21～33）| 演習1-1,2,3 | `is open? Y`<br>`written size = 不定な値`<br>`pos = 0`<br>`pos = 0`<br>`read size = 不定な値`<br>`not same` | 
+| メンバー変数とメンバー関数（P34～50）| 演習2-1,2,3 | `is open? Y`<br>`written size = 256`<br>`pos = 256`<br>`pos = 0`<br>`read size = 256`<br>`same` |
 | アクセス制御（P51～53）| 演習3 | 出力は２と同じ。<br>main.cppを修正してアクセス制御が効くことを確認。 |
 
 ## step2
@@ -26,7 +26,7 @@ step2 は任意の課題である。内容が多いため，2つに区切り，*
 
 | 講義資料 | 演習 | 結果 |
 | ------ | ------ | ----- |
-| 多重定義とテンプレート（P55～59, 92-103）| 演習7 多重定義 | 通常は変化なし <br> <img width="181" alt="スクリーンショット 2023-09-05 12 58 25" src="https://github.com/enPiT-Emb/QProX-EmbeddedCpp-exercise/assets/17119194/f17129e9-3f14-4e82-9912-33b328761033"> <br> dataの型を修正すると変化あり。例えば，long longだと以下のようになる。<br> <img width="181" alt="スクリーンショット 2023-09-05 12 37 05" src="https://github.com/enPiT-Emb/QProX-EmbeddedCpp-exercise/assets/17119194/f90cf68a-4911-422d-9a71-88e033ee0561">  |
+| 多重定義とテンプレート（P55～59, 92-103）| 演習7 多重定義 | 通常は変化なし（演習6までと同じ）<br>`data` の型を変えると変化あり。例えば，`long long` では次のようになる<br>`is open? Y`<br>`written size = 2048`<br>`pos = 2048`<br>`pos = 0`<br>`read size = 256`<br>`same`  |
 | - | 演習8 テンプレート化 | 演習7と同じ |
 
 → `make check-step2b` がすべてOKになれば step2b は完了である。止まったときは `step1/解説.md`，`step2/解説.md` のヒントを参照する。
