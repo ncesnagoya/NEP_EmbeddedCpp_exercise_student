@@ -6,7 +6,7 @@
 //
 // 課題：出力先の種類はコンパイル時に決まっており，実行中に変わらない。
 //       output.hppのOnChangeをクラステンプレートに書き直して仮想関数をなくし，
-//       実行結果を変えずに，プログラムの大きさとRAMの使用量がどう変わるかを調べよ。
+//       実行結果を変えずに，sizeof(PinOutput)とsizeof(OnChange)がどう変わるかを調べよ。
 #include <cstdint>
 
 #include "board.hpp"
