@@ -48,7 +48,7 @@ bool binary_file::close()
 }
 
 // ファイルの現在位置を変更する
-// 成功すれば変更後の位置を、失敗すればEOFを返す
+// 成功すれば0を、失敗すれば0以外を返す
 long binary_file::seek(long pos)
 {
   if (!is_open())
