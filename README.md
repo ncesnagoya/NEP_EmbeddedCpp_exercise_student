@@ -87,6 +87,7 @@ make check-watch-node              # watch-node の自動チェック
 ```
 
 - 演習は `step1/problem/`，`step2/problem/`，`step3-modern/problem/` の中のファイルを編集して進める
+- VS Codeでは，ウィンドウの下端の「▷」でも実行できる（一覧から `prep`，`elearning_step1` などを選ぶ。手順は `環境構築手順.md` の「動作確認」の4）
 - Zoom講義の演習は `watch-node/課題.md` を読み，`watch-node/steps/stepN/start/` の中のファイルを編集する（CMake 3.16以上が必要。Codespacesにはインストール済み）
 
 ### 自分のリポジトリを作る場合（GitHubに慣れている方）

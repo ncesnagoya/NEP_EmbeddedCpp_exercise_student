@@ -8,8 +8,7 @@
         "ms-vscode.cmake-tools"
       ],
       "settings": {
-        "files.encoding": "utf8",
-        "cmake.sourceDirectory": "${workspaceFolder}/watch-node"
+        "files.encoding": "utf8"
       }
     }
   },
