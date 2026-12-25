@@ -4,5 +4,8 @@
     "launchTarget": {
       "statusBarVisibility": "visible"
     }
+  },
+  "cmake.debugConfig": {
+    "cwd": "${workspaceFolder}"
   }
 }
