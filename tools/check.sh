@@ -15,7 +15,7 @@
 #   step2:
 #     [1] step2/problem がコンパイルできる（演習4〜8）
 #     [2] 実行結果の要点が期待出力（４演習.pdf p.36）と一致する
-#         ※演習7で data の型を変更すると written size は変わるため，
+#         ※演習7で data と buffer の型を変更すると written size と read size は変わるため，
 #           型に依存しない行のみ確認する
 #     [3] binary_file が名前空間の中に定義されている（演習5）
 #   step2a（演習4〜6） / step2b（演習7，8）:
@@ -130,14 +130,16 @@ if [ "$BUILD_OK" = "1" ]; then
       && ok "ムーブで所有権が移動している（演習M-2 / RAII）" \
       || ng "move の確認行が期待と異なる"
   else
-    # step2: 演習7でdataの型を変えるとwritten size等は変わるため要点のみ確認
+    # step2: 演習7でdataとbufferの型を変えるとwritten sizeとread sizeは変わるため要点のみ確認
     OUT="$BUILD/output.txt"
     head -1 "$OUT" | grep -q "^is open? Y$" \
       && ok "ファイルを開けている（is open? Y）" \
       || ng "1行目が 'is open? Y' でない"
-    grep -q "^read size = 256$" "$OUT" \
-      && ok "読み込みサイズが正しい（read size = 256）" \
-      || ng "'read size = 256' が出力されていない"
+    # read size は 256 × bufferの要素の大きさ（型を変えなければ256）
+    RSIZE="$(sed -nE 's/^read size = ([1-9][0-9]{0,8})$/\1/p' "$OUT" | head -1)"
+    [ -n "$RSIZE" ] && [ $((RSIZE % 256)) -eq 0 ] \
+      && ok "読み込みサイズが正しい（read size = ${RSIZE}）" \
+      || ng "read size が256の倍数でない（256 × bufferの要素の大きさになる）"
     tail -1 "$OUT" | grep -q "^same$" \
       && ok "書き込みデータと読み込みデータが一致（same）" \
       || ng "最終行が 'same' でない"

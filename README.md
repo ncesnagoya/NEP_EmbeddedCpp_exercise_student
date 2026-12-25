@@ -117,6 +117,6 @@ make zip          # submission.zip を作成（各ステップの problem ソー
 - `make check-watch-node` は，watch-node の各段階の実行結果を確認する（`make check` には含まれない）
 - 自分のリポジトリにプッシュした場合は，GitHub Actions でも同じチェックが動き，コミットの横に ✓ / ✗ が表示される（任意。提出は上記の Google Drive で行う）
 - 初期状態ではチェックは失敗する。演習を進めると，順に OK が増える
-- 演習7で `data` の型を変更した場合，`written size` は型に応じて変わる（チェックは型に依存しない項目だけを確認する）
+- 演習7で `data` と `buffer` の型を変更した場合，`written size` と `read size` は型に応じて変わる（チェックは型に依存しない項目だけを確認する）
 
 ※ Codespaces の無料枠は個人アカウントで月120コア時間（2コアマシンで60時間）で，1日の講座であれば十分である。
