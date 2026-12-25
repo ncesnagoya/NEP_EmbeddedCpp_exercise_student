@@ -44,7 +44,7 @@ struct Frame {
     std::uint8_t crc;
 };
 
-// 受信側の仕様（8バイト，CRCが末尾）が崩れたらコンパイルエラーにする
+// 受信側の仕様（8バイト，CRCが末尾）に合わなくなったらコンパイルエラーにする
 static_assert(sizeof(Frame) == 8, "受信側は8バイトのフレームを想定している");
 static_assert(offsetof(Frame, crc) == 7, "CRCはフレームの末尾に置く");
 static_assert(std::is_trivially_copyable_v<Frame>, "フレームはバイト列として送れる型にする");
