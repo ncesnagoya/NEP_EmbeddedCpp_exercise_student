@@ -10,11 +10,11 @@
 #     [2] 実行結果が期待出力（予習教材.md）と一致する
 #   step1:
 #     [1] step1/problem がコンパイルできる（演習1, 2）
-#     [2] 実行結果が期待出力（４演習.pdf p.24 演習2,3）と一致する
+#     [2] 実行結果が期待出力（４演習.pdf p.26 演習2,3）と一致する
 #     [3] コピーコンストラクタが private になっている（演習3）
 #   step2:
 #     [1] step2/problem がコンパイルできる（演習4〜8）
-#     [2] 実行結果の要点が期待出力（４演習.pdf p.33）と一致する
+#     [2] 実行結果の要点が期待出力（４演習.pdf p.36）と一致する
 #         ※演習7で data の型を変更すると written size は変わるため，
 #           型に依存しない行のみ確認する
 #     [3] binary_file が名前空間の中に定義されている（演習5）
@@ -113,7 +113,7 @@ if [ "$BUILD_OK" = "1" ]; then
     ng "実行時エラー（終了コード $RET）"
   elif [ "$STEP" = "step1" ]; then
     if diff -u --strip-trailing-cr "$TOOLS/expected_step1.txt" "$BUILD/output.txt" > "$BUILD/output.diff"; then
-      ok "出力が期待値と一致（４演習.pdf p.24）"
+      ok "出力が期待値と一致（４演習.pdf p.26）"
     else
       ng "出力が期待値と異なる"
       sed 's/^/    | /' "$BUILD/output.diff"
