@@ -1,4 +1,9 @@
 {
   "cmake.buildDirectory": "${workspaceFolder}/build/cmake",
-  "cmake.setBuildTargetSameAsLaunchTarget": true
+  "cmake.setBuildTargetSameAsLaunchTarget": true,
+  "cmake.options.advanced": {
+    "launchTarget": {
+      "statusBarVisibility": "visible"
+    }
+  }
 }
