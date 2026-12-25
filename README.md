@@ -1,3 +1,43 @@
+# 組込みC++ 演習
+
+## 最初にすること
+
+1. **環境を準備する**：`環境構築手順.md` のうち，自分に合う方法（Ａ〜Ｄ）で進める。GitHub Codespacesで開いている場合は，準備は済んでいる
+2. **実行を確かめる**：VS Codeの下端の「▷」を押し，一覧から `step1_start` を選ぶ。`[ 5000 ms] 警報ブザー ON` と表示されれば準備は完了である（詳細は `環境構築手順.md` の「動作確認」）
+3. **予習を始める**：`prep/予習教材.md` を開く。続けて，演習1〜3（`step1/解説.md`）を**講義の前まで**に終える
+
+## 実行と確認のしかた
+
+どの演習も，**実行は「▷」，合否の確認は `make`** で行う。
+
+| 演習 | 「▷」で選ぶ名前 | 合否の確認（ターミナル） | 読むもの |
+|---|---|---|---|
+| 予習 | `prep` | `make check-prep` | `prep/予習教材.md` |
+| 演習1〜3（必須） | `elearning_step1` | `make check-step1` | `step1/解説.md` |
+| 演習4〜8（任意） | `elearning_step2` | `make check-step2` | `step2/解説.md` |
+| 演習M-1，M-2（任意） | `elearning_step3` | `make check-step3` | `step3-modern/補足教材.md` |
+| Zoom講義の演習 | `step1_start` 〜 `step4_start` | `make check-watch-node` | `watch-node/課題.md` |
+
+- 別の演習に移るときは，「▷」の右にある名前を押して選び直す
+- Windowsでは，`make` を「MSYS2 UCRT64」の画面で実行する
+
+# 教材構成
+
+| フォルダ | 内容 | 位置づけ |
+| ------ | ------ | ------ |
+| `prep/` | 予習教材＋C言語ミニ演習（`予習教材.md`） | **step1の前に各自で実施** |
+| `step1/` | コンストラクタ・デストラクタ／メンバー／アクセス制御（`解説.md`） | e-Learning（**必修・講義の前まで**） |
+| `step2/` | 継承・仮想関数／名前空間／多重定義・テンプレート（`解説.md`） | e-Learning（任意） |
+| `step3-modern/` | `= delete`・スマートポインタ（RAII）（`補足教材.md`） | **発展・オプション（自習推奨）** |
+| `watch-node/` | 見守りセンサーノードの演習：enum class／RAII／`std::optional`／constexpr（`課題.md`） | **Zoom講義で使用** |
+
+# 予習（step1の前に実施）
+
+`prep/予習教材.md` を開き，C言語の前提知識チェックと，最後のミニ演習（`prep/problem/byte_store.c`）を終えておく。
+e-Learningの演習に入るための準備で，所要時間の目安は30〜60分である。
+
+実行は「▷」で `prep` を選び，合否は `make check-prep` で確かめる。
+
 # 演習説明
 
 ## Step1
@@ -33,28 +73,6 @@ step2 は任意の課題である。内容が多いため，2つに区切り，*
 
 - 「２組込みシステムとC++」には，対応する演習はない。「３発展的な話題」には，任意の演習 `step3-modern` が対応する
 
-****
-
-# 教材構成
-
-| フォルダ | 内容 | 位置づけ |
-| ------ | ------ | ------ |
-| `prep/` | 予習教材＋C言語ミニ演習（`予習教材.md`） | **step1の前に各自で実施** |
-| `step1/` | コンストラクタ・デストラクタ／メンバー／アクセス制御（`解説.md`） | e-Learning（**必修・講義の前まで**） |
-| `step2/` | 継承・仮想関数／名前空間／多重定義・テンプレート（`解説.md`） | e-Learning（任意） |
-| `step3-modern/` | `= delete`・スマートポインタ（RAII）（`補足教材.md`） | **発展・オプション（自習推奨）** |
-| `watch-node/` | 見守りセンサーノードの演習：enum class／RAII／`std::optional`／constexpr（`課題.md`） | **Zoom講義で使用** |
-
-# 予習（step1の前に実施）
-
-`prep/予習教材.md` を開き，C言語の前提知識チェックと，最後のミニ演習（`prep/problem/byte_store.c`）を終えておく。
-e-Learningの演習に入るための準備で，所要時間の目安は30〜60分である。
-
-```sh
-make run-prep     # 予習ミニ演習をビルドして実行（cc が必要）
-make check-prep   # 予習ミニ演習の自動チェック（出力が期待値と一致するか）
-```
-
 # 演習環境
 
 Zoom講義では **VS Code＋GCC／Clang** を使う。講義の前に `環境構築手順.md` の動作確認まで終えておくこと。
@@ -67,28 +85,22 @@ e-Learningの演習（step1，step2）の環境（wandbox / GitHub Codespaces / 
 
 1. GitHubにログインし，受講案内に記載の演習用リポジトリを開く
 2. 「Code」→「Codespaces」→「Create codespace on main」をクリック
-3. ブラウザ上に VSCode が起動したら，`step1/problem/` 内のファイルを編集する
-4. ターミナルで以下を実行する
+3. ブラウザ上に VS Code が起動したら，`step1/problem/` 内のファイルを編集する
+4. 「▷」で実行し，ターミナルの `make check-step1` で合否を確かめる
+
+ターミナルでは，次のコマンドを使える（VS Code以外の環境でも同じ）。
 
 ```sh
-make run-prep     # 予習ミニ演習をビルドして実行
-make check-prep   # 予習ミニ演習の自動チェック
-make run-step1    # step1 をビルドして実行
-make check-step1  # step1 の自動チェック（演習1〜3の完了確認）
-make run-step2    # step2 をビルドして実行
-make check-step2  # step2 の自動チェック（演習4〜8の完了確認）
-make check-step2a # 演習4〜6だけを演習ごとに確認
-make check-step2b # 演習7，8だけを演習ごとに確認
-make run-step3    # step3-modern（オプション）をビルドして実行
-make check-step3  # step3 の自動チェック（演習M-1, M-2）
-make check        # prep〜step3 をまとめてチェック
-make run-watch-node T=step1_start  # watch-node（Zoom講義の演習）をビルドして実行
-make check-watch-node              # watch-node の自動チェック
+make check-step1   # step1 の自動チェック（演習1〜3の完了確認）
+make check-step2a  # 演習4〜6だけを演習ごとに確認
+make check-step2b  # 演習7，8だけを演習ごとに確認
+make check         # prep〜step3 をまとめてチェック
+make run-step1     # 「▷」を使わずに実行（run-prep，run-step2，run-step3 も同様）
+make run-watch-node T=step1_start  # watch-node を「▷」を使わずに実行
 ```
 
 - 演習は `step1/problem/`，`step2/problem/`，`step3-modern/problem/` の中のファイルを編集して進める
-- VS Codeでは，ウィンドウの下端の「▷」でも実行できる（一覧から `prep`，`elearning_step1` などを選ぶ。手順は `環境構築手順.md` の「動作確認」の4）
-- Zoom講義の演習は `watch-node/課題.md` を読み，`watch-node/steps/stepN/start/` の中のファイルを編集する（CMake 3.16以上が必要。Codespacesにはインストール済み）
+- Zoom講義の演習は `watch-node/課題.md` を読み，`watch-node/steps/stepN/start/` の中のファイルを編集する（CMakeが必要。Codespacesにはインストール済み）
 
 ### 自分のリポジトリを作る場合（GitHubに慣れている方）
 
@@ -108,7 +120,8 @@ make zip          # submission.zip を作成（各ステップの problem ソー
 1. 演習が一区切りついたら，`make check` で自分の解答を確認する
 2. `make zip` を実行すると，リポジトリ直下に `submission.zip` ができる
    （`prep/problem`，`step1/problem`，`step2/problem`，`step3-modern/problem` の `.c/.cpp/.h` と，`watch-node/steps/*/start` の `.cpp/.hpp` を同梱。ビルド生成物と解答は含まない）
-3. ファイル名に **氏名** を付けて（例：`YamadaTaro.zip`），指定の **Google Drive 提出先フォルダ** にアップロードする
+3. Codespacesの場合は，左の一覧で `submission.zip` を右クリックし，「ダウンロード」を選んで手元に保存する
+4. ファイル名に **氏名** を付けて（例：`YamadaTaro.zip`），指定の **Google Drive 提出先フォルダ** にアップロードする
 
 > 提出先フォルダ： `<Google Drive の提出先URL>`（講師が案内）
 

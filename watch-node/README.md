@@ -37,7 +37,7 @@ e-Learningの講義と，演習1〜3（`step1/`）を終えていることを前
 ## 実行環境
 
 - VS Code，拡張機能「C/C++」「CMake Tools」
-- C++17に対応したGCCまたはClang，CMake 3.16以上
+- C++17に対応したGCCまたはClang，CMake 3.21以上
 - コンパイルオプション：`-std=c++17 -Wall -Wextra -fno-exceptions -fno-rtti`
 
 PCにインストールできない場合は，リポジトリの開発コンテナ設定（ルートの `.devcontainer/`）でGitHub Codespacesを使う。
@@ -69,7 +69,7 @@ cmake --build build
 | `step2_race_unguarded`，`step2_race_guarded` | 段階2の実演（割込みが処理の途中に入ったときの競合） |
 | `extra_start`，`extra_answer` | 発展課題（仮想関数とテンプレートのコスト比較） |
 
-VS Codeでは，ステータスバーのCMake Toolsで実行するターゲット（例：`step2_start`）を選び，実行またはデバッグする。デバッグするときは，ビルドの種類に `Debug` を選ぶ（`make` でビルドした実行ファイルにはデバッグ情報が付かない）。
+VS Codeでは，リポジトリのルートを開き，下端の「▷」で実行するターゲット（例：`step2_start`）を選ぶ。デバッグするときは，「▷」の左にある虫のボタンを押す（「▷」ではブレークポイントで止まらない。`make` でビルドした実行ファイルにはデバッグ情報が付かない）。
 段階2では，途中の `return` の行と `IrqGuard` のデストラクタの両方にブレークポイントを置くと，途中で抜けたときにもデストラクタが呼ばれることを確かめられる。
 
 `cmake` が見つからない，または起動しないときは，`make check-watch-node CMAKE=/path/to/cmake` のように場所を指定する。
