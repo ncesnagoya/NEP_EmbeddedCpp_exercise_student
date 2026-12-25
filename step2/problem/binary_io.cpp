@@ -40,7 +40,7 @@
   }
 
   // ☆ 演習4-3 ☆
-  // binary_ioクラスを継承する
+  // 下の5つの関数の定義をbinary_file.cppへ移す
   std::size_t binary_file::do_read(void* buffer, std::size_t n)
   {
     return std::fread(buffer, 1, n, this->stream_);

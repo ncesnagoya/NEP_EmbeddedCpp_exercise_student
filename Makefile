@@ -10,7 +10,7 @@
 #   make step2 / run-step2 / check-step2 ... step2 も同様
 #   make check-step2a / check-step2b ... step2 を演習4〜6と演習7，8に分けて確認
 #   make step3 / run-step3 / check-step3 ... モダンC++オプション演習
-#   make check        ... step1, step2, step3 をまとめてチェック
+#   make check        ... prep, step1, step2, step3 をまとめてチェック
 #   make watch-node       ... watch-node（Zoom講義の演習）をCMakeでビルド
 #   make run-watch-node   ... 段階を選んで実行（例: make run-watch-node T=step2_start）
 #   make check-watch-node ... watch-node の自動チェック（start/ の実行結果を確認）
