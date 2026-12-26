@@ -109,7 +109,7 @@ steps/extra/start/   発展課題の初期コード
 steps/*/answer/      模範解答
 講師用ノート.md      解説，よくある質問，講師デモの手順
 tools/arm_size.sh    講師デモ（Arm向けのROM，RAM使用量とマップファイル）
-slides/              スライドと生成スクリプト
+slides/              試作版のスライドと生成スクリプト（講義では使わない）
 ```
 
 ## シミュレータの制約
