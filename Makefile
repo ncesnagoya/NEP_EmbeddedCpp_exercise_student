@@ -61,7 +61,9 @@ run-step2: step2
 run-step3: step3
 	cd build/step3 && ./app
 
-check: check-prep check-step1 check-step2 check-step3
+# 途中にNGがあっても，prep から step3 まで続けて確認する
+check:
+	@bash tools/check.sh all
 
 check-prep:
 	@bash tools/check.sh prep

@@ -8,6 +8,7 @@ app
 
 # 実行時に生成されるバイナリファイル（binary_fileクラスが書き込むファイル）
 test
+prep_test
 
 # 提出用zip
 submission.zip

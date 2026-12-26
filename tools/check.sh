@@ -3,6 +3,7 @@
 #
 # 使い方: bash tools/check.sh step1   または   bash tools/check.sh step2
 # （通常は make check-step1 / make check-step2 から呼び出す）
+#         bash tools/check.sh all ... prep，step1，step2，step3 を続けて確認する（make check）
 #
 # チェック内容:
 #   prep:（前提知識のミニ演習）
@@ -11,7 +12,7 @@
 #   step1:
 #     [1] step1/problem がコンパイルできる（演習1, 2）
 #     [2] 実行結果が期待出力（４演習.pdf p.26 演習2,3）と一致する
-#     [3] コピーコンストラクタが private になっている（演習3）
+#     [3] コピーコンストラクタ，コピー代入演算子，stream_ が private になっている（演習3）
 #   step2:
 #     [1] step2/problem がコンパイルできる（演習4〜8）
 #     [2] 実行結果の要点が期待出力（４演習.pdf p.36）と一致する
@@ -23,7 +24,7 @@
 #   step3:（モダンC++オプション演習）
 #     [1] step3-modern/problem がコンパイルできる（演習M-1, M-2）
 #     [2] 実行結果が期待出力と一致する
-#     [3] コピーが = delete で禁止されている（演習M-1）
+#     [3] コピーコンストラクタとコピー代入演算子に = delete が書かれている（演習M-1）
 #   watch-node / watch-node-answer:（Zoom講義の演習）
 #     内容は tools/check_watch_node.sh を参照
 #
@@ -33,11 +34,17 @@
 
 set -u
 
-STEP="${1:?usage: check.sh prep|step1|step2|step2a|step2b|step3|watch-node|watch-node-answer}"
+STEP="${1:?usage: check.sh all|prep|step1|step2|step2a|step2b|step3|watch-node|watch-node-answer}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
-# --- watch-node（CMakeでビルドする演習）は別スクリプト ---------------------
+# --- まとめて確認する場合と，別スクリプトで確認する演習 -------------------
 case "$STEP" in
+  all) # 途中にNGがあっても最後まで確認し，1つでもNGがあれば失敗として終わる
+    STATUS=0
+    for s in prep step1 step2 step3; do
+      bash "$ROOT/tools/check.sh" "$s" || STATUS=1
+    done
+    exit $STATUS ;;
   watch-node)        exec bash "$ROOT/tools/check_watch_node.sh" start ;;
   watch-node-answer) exec bash "$ROOT/tools/check_watch_node.sh" answer ;;
   step2a) exec bash "$ROOT/tools/check_step2_parts.sh" a ;;
@@ -148,23 +155,27 @@ fi
 
 # --- [3] コンパイルエラーになるべきコードの確認 -------------------------
 # （本体がコンパイルできない間は判定できないためスキップ）
+probe_compiles() { $CXX $CXXFLAGS -fsyntax-only -I"$SRC" "$TOOLS/$1" 2> /dev/null; }
+
 if [ "$BUILD_OK" != "1" ]; then
   echo "  [--] アクセス制御/名前空間/=deleteの確認はコンパイル成功後に行います"
-  FAIL=$((FAIL+1))
 elif [ "$STEP" = "step1" ]; then
-  if $CXX $CXXFLAGS -fsyntax-only -I"$SRC" "$TOOLS/probe_copy_step1.cpp" 2> /dev/null; then
-    ng "演習3未完了: コピーコンストラクタが private になっていない"
-  else
-    ok "アクセス制御が機能している（演習3: コピー禁止）"
-  fi
+  EX3=1
+  probe_compiles probe_copy_step1.cpp   && { EX3=0; ng "演習3未完了: コピーコンストラクタが private になっていない"; }
+  probe_compiles probe_assign_step1.cpp && { EX3=0; ng "演習3未完了: コピー代入演算子が private になっていない"; }
+  probe_compiles probe_stream_step1.cpp && { EX3=0; ng "演習3未完了: stream_ が private になっていない"; }
+  [ $EX3 -eq 1 ] && ok "アクセス制御が機能している（演習3: コピーの禁止，stream_ の非公開）"
 elif [ "$STEP" = "step3" ]; then
-  if $CXX $CXXFLAGS -fsyntax-only -I"$SRC" "$TOOLS/probe_copy_step1.cpp" 2> /dev/null; then
-    ng "演習M-1未完了: コピーが = delete で禁止されていない"
-  else
-    ok "コピーが = delete で禁止されている（演習M-1）"
-  fi
+  # ムーブを宣言したクラスは = delete を書かなくてもコピーできないため，宣言の有無を文字で調べる
+  # （コメントを除き，空白と改行を取り除いてから照合する）
+  DECL="$(sed 's://.*$::' "$SRC/binary_file.h" | tr -d ' \t\r\n')"
+  ARG='\((constbinary_file|binary_fileconst)&[A-Za-z0-9_]*\)=delete;'
+  M1=1
+  grep -qE "binary_file$ARG" <<< "$DECL" || { M1=0; ng "演習M-1未完了: コピーコンストラクタに = delete が書かれていない"; }
+  grep -qE "operator=$ARG"   <<< "$DECL" || { M1=0; ng "演習M-1未完了: コピー代入演算子に = delete が書かれていない"; }
+  [ $M1 -eq 1 ] && ok "コピーが = delete で禁止されている（演習M-1）"
 else
-  if $CXX $CXXFLAGS -fsyntax-only -I"$SRC" "$TOOLS/probe_namespace_step2.cpp" 2> /dev/null; then
+  if probe_compiles probe_namespace_step2.cpp; then
     ng "演習5未完了: binary_file が名前空間の中に定義されていない"
   else
     ok "名前空間が定義されている（演習5）"
